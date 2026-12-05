@@ -1,104 +1,427 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GsWolf101</title>
-    <link rel="stylesheet" href="estilo1.css"> 
+    <meta name="description" content="Central do GsWolf101: lives, redes sociais, setup, skins e o MineVTuber.">
     <link rel="icon" type="image/png" href="imagens/Cabeca_GsWolf101_icon.png">
+
+    <style>
+        :root {
+            --vermelho: #ff0000;
+            --vermelho-escuro: #cc0404;
+            --cartao: rgba(20, 20, 22, 0.88);
+            --borda: #3f3f3f;
+            --texto: #f2f2f2;
+            --suave: #a8a8a8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            color: var(--texto);
+            background-color: black;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url(imagens/FundoCentral.png);
+            background-size: auto, 50%;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ============================== Topo ============================== */
+        .topo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 22px 16px 10px;
+        }
+
+        .topo img {
+            width: 64px;
+            image-rendering: pixelated;
+        }
+
+        .topo h1 {
+            font-size: 34px;
+            letter-spacing: 1px;
+        }
+
+        .topo h1 span {
+            color: var(--vermelho);
+        }
+
+        /* ============================== Grade ============================== */
+        .grade {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 18px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 16px;
+            align-items: start;
+        }
+
+        .coluna {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .cartao {
+            background: var(--cartao);
+            border: 1px solid var(--borda);
+            border-top: 3px solid var(--vermelho);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .cartao h2 {
+            color: var(--vermelho);
+            font-size: 17px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dica {
+            color: var(--suave);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* ============================== Setup ============================== */
+        .lista {
+            text-align: left;
+        }
+
+        .lista div {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 0;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .lista div:last-child {
+            border-bottom: none;
+        }
+
+        .lista dt {
+            color: var(--vermelho);
+            font-weight: bold;
+        }
+
+        .lista dd {
+            text-align: right;
+        }
+
+        .lista + h2 {
+            margin-top: 20px;
+        }
+
+        /* ============================== Centro ============================== */
+        .mascara img {
+            width: 55%;
+            margin: 0 auto;
+            transition: transform 0.2s;
+        }
+
+        .mascara:hover img {
+            transform: scale(1.04);
+        }
+
+        .redes {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .redes a {
+            width: 56px;
+            transition: transform 0.2s;
+        }
+
+        .redes a:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Botão do MineVTuber */
+        .minevtuber {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            text-align: left;
+            text-decoration: none;
+            padding: 16px 20px;
+            border: 3px solid var(--vermelho);
+            border-radius: 12px;
+            background: linear-gradient(120deg, #0e0e10 0%, #3a1418 100%);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .minevtuber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 22px rgba(255, 0, 0, 0.45);
+        }
+
+        .minevtuber img {
+            width: 110px;
+            flex-shrink: 0;
+        }
+
+        .minevtuber strong {
+            display: block;
+            font-size: 26px;
+        }
+
+        .minevtuber .sub {
+            display: block;
+            color: #ff5a64;
+            margin: 4px 0 12px;
+        }
+
+        .minevtuber .acao {
+            display: inline-block;
+            background: var(--vermelho);
+            color: white;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        .horario {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .horario span {
+            color: var(--vermelho);
+        }
+
+        .twitch {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin-top: 14px;
+            border: 2px solid var(--vermelho);
+            border-radius: 8px;
+            background: black;
+        }
+
+        .twitch iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ============================== Direita ============================== */
+        .livepix img {
+            width: 85%;
+            margin: 0 auto;
+            border-radius: 6px;
+        }
+
+        .skin img {
+            width: 100%;
+            border: 2px solid var(--vermelho);
+            border-radius: 6px;
+        }
+
+        .discord img {
+            border-radius: 6px;
+        }
+
+        /* ============================== Rodapé ============================== */
+        .rodape {
+            text-align: center;
+            padding: 10px 16px 30px;
+        }
+
+        .contato {
+            display: inline-block;
+            padding: 12px 26px;
+            border: 3px solid var(--vermelho);
+            border-radius: 8px;
+            background: black;
+            color: var(--vermelho);
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .contato:hover {
+            color: white;
+            border-color: white;
+        }
+
+        /* ============================== Celular / telas menores ============================== */
+        @media (max-width: 1000px) {
+            .grade {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .centro {
+                grid-column: 1 / -1;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .grade {
+                grid-template-columns: 1fr;
+            }
+
+            .topo h1 {
+                font-size: 26px;
+            }
+
+            .minevtuber {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .minevtuber img {
+                width: 90px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-        <!-- BLOCO ESQUERDA 1 -->
-    <!--<iframe src="https://widget.livepix.gg/embed/fe7baa5e-fb3d-4ae4-97e9-6568524da756" frameborder="0" id="barrameta style="width: 300px; height: 200px;">meta</iframe> -->
-    <div id="esquerda1">
-        <div id="meupc">
-            <h2>Sobre o meu notebook</h2>
-            <p class="tipo">Marca:      </p><p class="especificacao">Avell</p>
-            <hr>
-            <p class="tipo">Tela:      </p><p class="especificacao">144Hz</p>
-            <hr>
-            <p class="tipo">Processador:      </p><p class="especificacao">i7 12650h</p>
-            <hr>
-            <p class="tipo">Placa de vídeo:      </p><p class="especificacao">RTX3050 Black</p>
-            <hr>
-            <p class="tipo">Espaço:      </p><p class="especificacao">NVME 500GB</p>
-            <hr>
-            <p class="tipo">Memória:      </p><p class="especificacao">16GB (2x8)</p>
-        </div>
-        <div id="perifericos">
-            <h2>Extras</h2>
-            <p class="tipo">Mouse:      </p><p class="especificacao">Razer Deathadder Essential </p>
-            <hr>
-            <p class="tipo">Fone e Microfone:      </p><p class="especificacao">Headset Gamer Redragon Zeus Pro Preto Sem Fio 7.1 H510-PRO </p>
-            <hr>
-            <p class="tipo">:      </p><p class="especificacao"></p>
-            <hr>
-        </div>
+    <header class="topo">
+        <img src="imagens/Cabeca_GsWolf101.png" alt="Cabeça do GsWolf101">
+        <h1>Gs<span>Wolf</span>101</h1>
+    </header>
 
-    
-    </div>
+    <main class="grade">
 
+        <!-- ============================== Esquerda: setup ============================== -->
+        <section class="coluna">
+            <div class="cartao">
+                <h2>Equipamento</h2>
+                <dl class="lista">
+                    <div><dt>Marca</dt><dd>Avell</dd></div>
+                    <div><dt>Tela</dt><dd>144Hz</dd></div>
+                    <div><dt>Processador</dt><dd>i7 12650H</dd></div>
+                    <div><dt>Placa de vídeo</dt><dd>RTX 3050 Black</dd></div>
+                    <div><dt>Armazenamento</dt><dd>NVMe 500GB</dd></div>
+                    <div><dt>Memória</dt><dd>16GB (2x8)</dd></div>
+                </dl>
 
-    <!-- BLOCO CENTRO -->
+                <h2>Periféricos</h2>
+                <dl class="lista">
+                    <div><dt>Mouse</dt><dd>Razer DeathAdder Essential</dd></div>
+                    <div><dt>Teclado</dt><dd>Dazz RapidFire</dd></div>
+                    <div><dt>Segundo monitor</dt><dd>LG</dd></div>
+                    <div><dt>Fone e microfone</dt><dd>não tenho</dd></div>
+                </dl>
+            </div>
+        </section>
 
-    <div id="Centro">
-        <h2>Clique na mascara para ver meus Jogos!!</h2>
-        <a href="Jogos/CentralJogos.html" id="imgmascara"><img src="imagens/Wolf_Modelo.png" alt="Imagem mascara"></a>
-        <h2>Redes sociais</h2>
-        <figure id="redes_sociais">
-            <a href="https://www.instagram.com/gswolf101/" target="_blank" rel="noopener"> <img src="imagens/Logoinstagram.png" alt="Instagram"></a>
-            <a href="https://www.twitch.tv/gswolf101" target="_blank" rel="noopener" ><img src="imagens/Logotwitch.png" alt="Twitch"></a>
-            <a href="https://www.tiktok.com/@gswolf101" target="_blank" rel="noopener"><img src="imagens/Logottk.png" alt="Tiktok"></a>
-            <a href="https://www.youtube.com/@GsWolf101_ofc" target="_blank" rel="noopener"><img src="imagens/Logoyoutube.png" alt="Youtube"></a>
-        </figure>
-        <div>
-            <a href="https://discord.gg/h4bZJKhVJq" id="botaodc" target="_blank" rel="noopener"><img src="imagens/botaodc.png" alt="Imagem botão do discord"></a>
-        </div>
-        <hr id="espaco">
-        <div id="livepix">
-            <figure>
-                <a href="https://livepix.gg/gswolf101" target="_blank" rel="noopener"><img src="imagens/qrlivepix.jpg" alt="Qrcode"></a>
-                <p>Ajude o Wolf a melhorar o setup e trazer novos conteúdos para as lives e vídeos</p>
-            </figure>
-        </div>
-        <hr id="espaco">
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div id="contato">
-            <h2 id= "contato"><a href="contato.html">Entrar em contato com o Wolf(clique aqui)</a></h2>
-        </div>
-    </div>
+        <!-- ============================== Centro ============================== -->
+        <section class="coluna centro">
+            <div class="cartao">
+                <a href="Jogos/CentralJogos.html" class="mascara" title="Ver meus jogos">
+                    <img src="imagens/Wolf_Modelo.png" alt="Wolf segurando uma Firecharge">
+                </a>
+                <p class="dica">Clique no Wolf para ver meus jogos!</p>
+            </div>
 
-    <!-- BLOCO DIREITA 1 -->
+            <div class="cartao">
+                <h2>Redes sociais</h2>
+                <nav class="redes">
+                    <a href="https://www.instagram.com/gswolf101/" target="_blank" rel="noopener" title="Instagram">
+                        <img src="imagens/Logoinstagram.png" alt="Instagram">
+                    </a>
+                    <a href="https://www.twitch.tv/gswolf101" target="_blank" rel="noopener" title="Twitch">
+                        <img src="imagens/Logotwitch.png" alt="Twitch">
+                    </a>
+                    <a href="https://www.tiktok.com/@gswolf101" target="_blank" rel="noopener" title="TikTok">
+                        <img src="imagens/Logottk.png" alt="TikTok">
+                    </a>
+                    <a href="https://www.youtube.com/@GsWolf101_oficial" target="_blank" rel="noopener" title="YouTube">
+                        <img src="imagens/Logoyoutube.png" alt="YouTube">
+                    </a>
+                </nav>
+            </div>
 
-    <div id="direita">
-        <h2>Minha Skin</h2>
-        <p>Você pode ver mais sobre as skins que usei clicando na imagem!!</p>
-        <a href="https://pt.namemc.com/profile/GsWolf101.1" target="_blank" rel="noopener"> <img src="imagens/skin.png" alt="imagens skin" id="skin"></a>
-    </div>
+            <a class="minevtuber" href="https://gswolf101.github.io/minevtuber/" target="_blank" rel="noopener">
+                <img src="imagens/minevtuber.png" alt="Ícone do MineVTuber">
+                <span>
+                    <strong>MineVTuber</strong>
+                    <span class="sub">Seu avatar 3D de bloquinhos controlado pela câmera, direto no OBS.</span>
+                    <span class="acao">Conhecer e baixar grátis →</span>
+                </span>
+            </a>
+
+            <div class="cartao">
+                <h2>Lives durante a semana</h2>
+                <p class="horario">das <span>15:00</span> às <span>17:00</span></p>
+                <div class="twitch">
+                    <iframe
+                        src="https://player.twitch.tv/?channel=gswolf101&parent=gswolf101.github.io&autoplay=true"
+                        allowfullscreen
+                        scrolling="no"
+                        title="Live do GsWolf101 na Twitch">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== Direita ============================== -->
+        <section class="coluna">
+            <div class="cartao livepix">
+                <h2>Apoie as lives</h2>
+                <a href="https://livepix.gg/gswolf101" target="_blank" rel="noopener">
+                    <img src="imagens/qrlivepix.jpg" alt="QR Code do LivePix">
+                </a>
+                <p class="dica">Ajude o Wolf a melhorar o setup e trazer novos conteúdos.</p>
+            </div>
+
+            <div class="cartao skin">
+                <h2>Minha skin</h2>
+                <a href="https://pt.namemc.com/profile/GsWolf101.1" target="_blank" rel="noopener">
+                    <img src="imagens/skinexemplo.png" alt="Skin atual do Wolf">
+                </a>
+                <p class="dica">Clique na imagem para ver todas as minhas skins.</p>
+            </div>
+
+            <div class="cartao discord">
+                <h2>Discord</h2>
+                <a href="https://discord.gg/4b2bkH59WM" target="_blank" rel="noopener">
+                    <img src="imagens/discord.png" alt="Entrar no Discord">
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <a class="contato" href="contato.html">Entrar em contato com o Wolf</a>
+    </footer>
 
 </body>
 </html>
