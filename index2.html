@@ -243,6 +243,21 @@
             border-radius: 10px;
         }
 
+        /* Botão do GsAnimMaker (mesmo formato, em azul de "play") */
+        .anim {
+            border-color: #33d1ff;
+            background: linear-gradient(120deg, #0e0e10 0%, #0a2f3a 100%);
+        }
+
+        .anim:hover {
+            box-shadow: 0 0 22px rgba(51, 209, 255, 0.45);
+        }
+
+        .anim img {
+            image-rendering: pixelated;
+            border-radius: 10px;
+        }
+
         .thumb .sub {
             color: #ffd96a;
         }
@@ -250,6 +265,15 @@
         .thumb .acao {
             background: #ffc21a;
             color: #1a1405;
+        }
+
+        .anim .sub {
+            color: #8fe6ff;
+        }
+
+        .anim .acao {
+            background: #33d1ff;
+            color: #04202a;
         }
 
         .twitch {
@@ -425,6 +449,15 @@
                     <strong>GsThumbMaker</strong>
                     <span class="sub">Editor de thumbs de Minecraft no navegador: jogadores, mobs, blocos e efeitos de luz.</span>
                     <span class="acao">Criar minha thumb →</span>
+                </span>
+            </a>
+
+            <a class="minevtuber anim" href="https://gswolf101.github.io/GsAnimMaker/" target="_blank" rel="noopener">
+                <img src="imagens/gsanimmaker.png" alt="Rosto da skin do GsWolf101 com botão de play, logo do GsAnimMaker">
+                <span>
+                    <strong>GsAnimMaker</strong>
+                    <span class="sub">Editor de animações de Minecraft no navegador: linha do tempo, ações prontas e vídeo em MP4 ou GIF.</span>
+                    <span class="acao">Criar minha animação →</span>
                 </span>
             </a>
 
